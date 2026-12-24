@@ -613,7 +613,7 @@ button:disabled {
 
 .copy-tag {
   font-size: 0.7rem;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
@@ -771,8 +771,8 @@ button:disabled {
 
 .board-origin {
   margin: 4px 0 0;
-  font-size: 0.78rem;
-  word-break: break-all;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
 }
 
 .status-badge {
@@ -1185,11 +1185,16 @@ body > dialog.assistant-review button {
 
 /* Responsive Breakpoints (768px tablet & 360px phone) */
 @media (max-width: 920px) {
-  .shelf-grid,
   .boards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .assistant-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .shelf-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -18,8 +18,8 @@ function cy() {
   Ih = 1;
   var b = Symbol.for("react.transitional.element"), C = Symbol.for("react.fragment");
   function _(g, al, N) {
-    var G = null;
-    if (N !== void 0 && (G = "" + N), al.key !== void 0 && (G = "" + al.key), "key" in al) {
+    var B = null;
+    if (N !== void 0 && (B = "" + N), al.key !== void 0 && (B = "" + al.key), "key" in al) {
       N = {};
       for (var L in al)
         L !== "key" && (N[L] = al[L]);
@@ -27,7 +27,7 @@ function cy() {
     return al = N.ref, {
       $$typeof: b,
       type: g,
-      key: G,
+      key: B,
       ref: al !== void 0 ? al : null,
       props: N
     };
@@ -52,7 +52,7 @@ var lm;
 function sy() {
   if (lm) return K;
   lm = 1;
-  var b = Symbol.for("react.transitional.element"), C = Symbol.for("react.portal"), _ = Symbol.for("react.fragment"), g = Symbol.for("react.strict_mode"), al = Symbol.for("react.profiler"), N = Symbol.for("react.consumer"), G = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), k = Symbol.for("react.suspense"), ul = Symbol.for("react.memo"), H = Symbol.for("react.lazy"), p = Symbol.for("react.activity"), R = Symbol.for("react.view_transition"), j = Symbol.iterator;
+  var b = Symbol.for("react.transitional.element"), C = Symbol.for("react.portal"), _ = Symbol.for("react.fragment"), g = Symbol.for("react.strict_mode"), al = Symbol.for("react.profiler"), N = Symbol.for("react.consumer"), B = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), k = Symbol.for("react.suspense"), ul = Symbol.for("react.memo"), H = Symbol.for("react.lazy"), p = Symbol.for("react.activity"), R = Symbol.for("react.view_transition"), j = Symbol.iterator;
   function D(d) {
     return d === null || typeof d != "object" ? null : (d = j && d[j] || d["@@iterator"], typeof d == "function" ? d : null);
   }
@@ -67,8 +67,8 @@ function sy() {
     enqueueSetState: function() {
     }
   }, tl = Object.assign, Sl = {};
-  function kl(d, x, q) {
-    this.props = d, this.context = x, this.refs = Sl, this.updater = q || xl;
+  function kl(d, x, Y) {
+    this.props = d, this.context = x, this.refs = Sl, this.updater = Y || xl;
   }
   kl.prototype.isReactComponent = {}, kl.prototype.setState = function(d, x) {
     if (typeof d != "object" && typeof d != "function" && d != null)
@@ -82,8 +82,8 @@ function sy() {
   function le() {
   }
   le.prototype = kl.prototype;
-  function pt(d, x, q) {
-    this.props = d, this.context = x, this.refs = Sl, this.updater = q || xl;
+  function pt(d, x, Y) {
+    this.props = d, this.context = x, this.refs = Sl, this.updater = Y || xl;
   }
   var Tt = pt.prototype = new le();
   Tt.constructor = pt, tl(Tt, kl.prototype), Tt.isPureReactComponent = !0;
@@ -91,14 +91,14 @@ function sy() {
   function $() {
   }
   var sl = { H: null, A: null, T: null, S: null }, Qt = Object.prototype.hasOwnProperty;
-  function Et(d, x, q) {
-    var Y = q.ref;
+  function Et(d, x, Y) {
+    var G = Y.ref;
     return {
       $$typeof: b,
       type: d,
       key: x,
-      ref: Y !== void 0 ? Y : null,
-      props: q
+      ref: G !== void 0 ? G : null,
+      props: Y
     };
   }
   function Nt(d, x) {
@@ -109,8 +109,8 @@ function sy() {
   }
   function Se(d) {
     var x = { "=": "=0", ":": "=2" };
-    return "$" + d.replace(/[=:]/g, function(q) {
-      return x[q];
+    return "$" + d.replace(/[=:]/g, function(Y) {
+      return x[Y];
     });
   }
   var $e = /\/+/g;
@@ -140,7 +140,7 @@ function sy() {
     }
     throw d;
   }
-  function X(d, x, q, Y, il) {
+  function X(d, x, Y, G, il) {
     var cl = typeof d;
     (cl === "undefined" || cl === "boolean") && (d = null);
     var ol = !1;
@@ -162,39 +162,39 @@ function sy() {
               return ol = d._init, X(
                 ol(d._payload),
                 x,
-                q,
                 Y,
+                G,
                 il
               );
           }
       }
     if (ol)
-      return il = il(d), ol = Y === "" ? "." + Hl(d, 0) : Y, el(il) ? (q = "", ol != null && (q = ol.replace($e, "$&/") + "/"), X(il, x, q, "", function(ee) {
+      return il = il(d), ol = G === "" ? "." + Hl(d, 0) : G, el(il) ? (Y = "", ol != null && (Y = ol.replace($e, "$&/") + "/"), X(il, x, Y, "", function(ee) {
         return ee;
       })) : il != null && (ft(il) && (il = Nt(
         il,
-        q + (il.key == null || d && d.key === il.key ? "" : ("" + il.key).replace(
+        Y + (il.key == null || d && d.key === il.key ? "" : ("" + il.key).replace(
           $e,
           "$&/"
         ) + "/") + ol
       )), x.push(il)), 1;
     ol = 0;
-    var U = Y === "" ? "." : Y + ":";
+    var U = G === "" ? "." : G + ":";
     if (el(d))
       for (var Z = 0; Z < d.length; Z++)
-        Y = d[Z], cl = U + Hl(Y, Z), ol += X(
-          Y,
+        G = d[Z], cl = U + Hl(G, Z), ol += X(
+          G,
           x,
-          q,
+          Y,
           cl,
           il
         );
     else if (Z = D(d), typeof Z == "function")
-      for (d = Z.call(d), Z = 0; !(Y = d.next()).done; )
-        Y = Y.value, cl = U + Hl(Y, Z++), ol += X(
-          Y,
+      for (d = Z.call(d), Z = 0; !(G = d.next()).done; )
+        G = G.value, cl = U + Hl(G, Z++), ol += X(
+          G,
           x,
-          q,
+          Y,
           cl,
           il
         );
@@ -203,8 +203,8 @@ function sy() {
         return X(
           O(d),
           x,
-          q,
           Y,
+          G,
           il
         );
       throw x = String(d), Error(
@@ -213,24 +213,24 @@ function sy() {
     }
     return ol;
   }
-  function V(d, x, q) {
+  function V(d, x, Y) {
     if (d == null) return d;
-    var Y = [], il = 0;
-    return X(d, Y, "", "", function(cl) {
-      return x.call(q, cl, il++);
-    }), Y;
+    var G = [], il = 0;
+    return X(d, G, "", "", function(cl) {
+      return x.call(Y, cl, il++);
+    }), G;
   }
   function bl(d) {
     if (d._status === -1) {
-      var x = d._result, q = x();
-      q.then(
-        function(Y) {
-          (d._status === 0 || d._status === -1) && (d._status = 1, d._result = Y, q.status === void 0 && (q.status = "fulfilled", q.value = Y));
+      var x = d._result, Y = x();
+      Y.then(
+        function(G) {
+          (d._status === 0 || d._status === -1) && (d._status = 1, d._result = G, Y.status === void 0 && (Y.status = "fulfilled", Y.value = G));
         },
-        function(Y) {
-          (d._status === 0 || d._status === -1) && (d._status = 2, d._result = Y, q.status === void 0 && (q.status = "rejected", q.reason = Y));
+        function(G) {
+          (d._status === 0 || d._status === -1) && (d._status = 2, d._result = G, Y.status === void 0 && (Y.status = "rejected", Y.reason = G));
         }
-      ), d._status === -1 && (d._status = 0, d._result = q);
+      ), d._status === -1 && (d._status = 0, d._result = Y);
     }
     if (d._status === 1) return d._result.default;
     throw d._result;
@@ -251,33 +251,33 @@ function sy() {
     console.error(d);
   };
   function Rt(d) {
-    var x = sl.T, q = {};
-    q.types = x !== null ? x.types : null, sl.T = q;
+    var x = sl.T, Y = {};
+    Y.types = x !== null ? x.types : null, sl.T = Y;
     try {
-      var Y = d(), il = sl.S;
-      il !== null && il(q, Y), typeof Y == "object" && Y !== null && typeof Y.then == "function" && Y.then($, rl);
+      var G = d(), il = sl.S;
+      il !== null && il(Y, G), typeof G == "object" && G !== null && typeof G.then == "function" && G.then($, rl);
     } catch (cl) {
       rl(cl);
     } finally {
-      x !== null && q.types !== null && (x.types = q.types), sl.T = x;
+      x !== null && Y.types !== null && (x.types = Y.types), sl.T = x;
     }
   }
   function te(d) {
     var x = sl.T;
     if (x !== null) {
-      var q = x.types;
-      q === null ? x.types = [d] : q.indexOf(d) === -1 && q.push(d);
+      var Y = x.types;
+      Y === null ? x.types = [d] : Y.indexOf(d) === -1 && Y.push(d);
     } else Rt(te.bind(null, d));
   }
   var Fe = {
     map: V,
-    forEach: function(d, x, q) {
+    forEach: function(d, x, Y) {
       V(
         d,
         function() {
           x.apply(this, arguments);
         },
-        q
+        Y
       );
     },
     count: function(d) {
@@ -310,26 +310,26 @@ function sy() {
     };
   }, K.cacheSignal = function() {
     return null;
-  }, K.cloneElement = function(d, x, q) {
+  }, K.cloneElement = function(d, x, Y) {
     if (d == null)
       throw Error(
         "The argument must be a React element, but you passed " + d + "."
       );
-    var Y = tl({}, d.props), il = d.key;
+    var G = tl({}, d.props), il = d.key;
     if (x != null)
       for (cl in x.key !== void 0 && (il = "" + x.key), x)
-        !Qt.call(x, cl) || cl === "key" || cl === "__self" || cl === "__source" || cl === "ref" && x.ref === void 0 || (Y[cl] = x[cl]);
+        !Qt.call(x, cl) || cl === "key" || cl === "__self" || cl === "__source" || cl === "ref" && x.ref === void 0 || (G[cl] = x[cl]);
     var cl = arguments.length - 2;
-    if (cl === 1) Y.children = q;
+    if (cl === 1) G.children = Y;
     else if (1 < cl) {
       for (var ol = Array(cl), U = 0; U < cl; U++)
         ol[U] = arguments[U + 2];
-      Y.children = ol;
+      G.children = ol;
     }
-    return Et(d.type, il, Y);
+    return Et(d.type, il, G);
   }, K.createContext = function(d) {
     return d = {
-      $$typeof: G,
+      $$typeof: B,
       _currentValue: d,
       _currentValue2: d,
       _threadCount: 0,
@@ -339,21 +339,21 @@ function sy() {
       $$typeof: N,
       _context: d
     }, d;
-  }, K.createElement = function(d, x, q) {
-    var Y, il = {}, cl = null;
+  }, K.createElement = function(d, x, Y) {
+    var G, il = {}, cl = null;
     if (x != null)
-      for (Y in x.key !== void 0 && (cl = "" + x.key), x)
-        Qt.call(x, Y) && Y !== "key" && Y !== "__self" && Y !== "__source" && (il[Y] = x[Y]);
+      for (G in x.key !== void 0 && (cl = "" + x.key), x)
+        Qt.call(x, G) && G !== "key" && G !== "__self" && G !== "__source" && (il[G] = x[G]);
     var ol = arguments.length - 2;
-    if (ol === 1) il.children = q;
+    if (ol === 1) il.children = Y;
     else if (1 < ol) {
       for (var U = Array(ol), Z = 0; Z < ol; Z++)
         U[Z] = arguments[Z + 2];
       il.children = U;
     }
     if (d && d.defaultProps)
-      for (Y in ol = d.defaultProps, ol)
-        il[Y] === void 0 && (il[Y] = ol[Y]);
+      for (G in ol = d.defaultProps, ol)
+        il[G] === void 0 && (il[G] = ol[G]);
     return Et(d, cl, il);
   }, K.createRef = function() {
     return { current: null };
@@ -375,8 +375,8 @@ function sy() {
     return sl.H.useCacheRefresh();
   }, K.use = function(d) {
     return sl.H.use(d);
-  }, K.useActionState = function(d, x, q) {
-    return sl.H.useActionState(d, x, q);
+  }, K.useActionState = function(d, x, Y) {
+    return sl.H.useActionState(d, x, Y);
   }, K.useCallback = function(d, x) {
     return sl.H.useCallback(d, x);
   }, K.useContext = function(d) {
@@ -390,8 +390,8 @@ function sy() {
     return sl.H.useEffectEvent(d);
   }, K.useId = function() {
     return sl.H.useId();
-  }, K.useImperativeHandle = function(d, x, q) {
-    return sl.H.useImperativeHandle(d, x, q);
+  }, K.useImperativeHandle = function(d, x, Y) {
+    return sl.H.useImperativeHandle(d, x, Y);
   }, K.useInsertionEffect = function(d, x) {
     return sl.H.useInsertionEffect(d, x);
   }, K.useLayoutEffect = function(d, x) {
@@ -400,17 +400,17 @@ function sy() {
     return sl.H.useMemo(d, x);
   }, K.useOptimistic = function(d, x) {
     return sl.H.useOptimistic(d, x);
-  }, K.useReducer = function(d, x, q) {
-    return sl.H.useReducer(d, x, q);
+  }, K.useReducer = function(d, x, Y) {
+    return sl.H.useReducer(d, x, Y);
   }, K.useRef = function(d) {
     return sl.H.useRef(d);
   }, K.useState = function(d) {
     return sl.H.useState(d);
-  }, K.useSyncExternalStore = function(d, x, q) {
+  }, K.useSyncExternalStore = function(d, x, Y) {
     return sl.H.useSyncExternalStore(
       d,
       x,
-      q
+      Y
     );
   }, K.useTransition = function() {
     return sl.H.useTransition();
@@ -474,9 +474,9 @@ function dy() {
         return N.now();
       };
     } else {
-      var G = Date, L = G.now();
+      var B = Date, L = B.now();
       b.unstable_now = function() {
-        return G.now() - L;
+        return B.now() - L;
       };
     }
     var k = [], ul = [], H = 1, p = null, R = 3, j = !1, D = !1, xl = !1, tl = !1, Sl = typeof setTimeout == "function" ? setTimeout : null, kl = typeof clearTimeout == "function" ? clearTimeout : null, le = typeof setImmediate < "u" ? setImmediate : null;
@@ -698,12 +698,12 @@ function hy() {
     },
     p: 0,
     findDOMNode: null
-  }, al = Symbol.for("react.portal"), N = Symbol.for("react.recoverable"), G = Symbol.for("react.optimistic_key");
+  }, al = Symbol.for("react.portal"), N = Symbol.for("react.recoverable"), B = Symbol.for("react.optimistic_key");
   function L(H, p, R) {
     var j = 3 < arguments.length && arguments[3] !== void 0 ? arguments[3] : null;
     return {
       $$typeof: al,
-      key: j == null ? null : j === G ? G : "" + j,
+      key: j == null ? null : j === B ? B : "" + j,
       children: H,
       containerInfo: p,
       implementation: R
@@ -850,7 +850,7 @@ function vy() {
     for (; t.return; ) t = t.return;
     return t.tag === 3 ? l : null;
   }
-  function G(l) {
+  function B(l) {
     if (l.tag === 13) {
       var t = l.memoizedState;
       if (t === null && (l = l.alternate, l !== null && (t = l.memoizedState)), t !== null) return t.dehydrated;
@@ -1028,9 +1028,9 @@ function vy() {
     }
     return null;
   }
-  var $ = Object.assign, sl = Symbol.for("react.element"), Qt = Symbol.for("react.transitional.element"), Et = Symbol.for("react.portal"), Nt = Symbol.for("react.fragment"), ft = Symbol.for("react.strict_mode"), Se = Symbol.for("react.profiler"), $e = Symbol.for("react.consumer"), Hl = Symbol.for("react.context"), O = Symbol.for("react.forward_ref"), X = Symbol.for("react.suspense"), V = Symbol.for("react.suspense_list"), bl = Symbol.for("react.memo"), rl = Symbol.for("react.lazy"), Rt = Symbol.for("react.activity"), te = Symbol.for("react.legacy_hidden"), Fe = Symbol.for("react.memo_cache_sentinel"), d = Symbol.for("react.view_transition"), x = Symbol.for("react.recoverable"), q = Symbol.iterator;
-  function Y(l) {
-    return l === null || typeof l != "object" ? null : (l = q && l[q] || l["@@iterator"], typeof l == "function" ? l : null);
+  var $ = Object.assign, sl = Symbol.for("react.element"), Qt = Symbol.for("react.transitional.element"), Et = Symbol.for("react.portal"), Nt = Symbol.for("react.fragment"), ft = Symbol.for("react.strict_mode"), Se = Symbol.for("react.profiler"), $e = Symbol.for("react.consumer"), Hl = Symbol.for("react.context"), O = Symbol.for("react.forward_ref"), X = Symbol.for("react.suspense"), V = Symbol.for("react.suspense_list"), bl = Symbol.for("react.memo"), rl = Symbol.for("react.lazy"), Rt = Symbol.for("react.activity"), te = Symbol.for("react.legacy_hidden"), Fe = Symbol.for("react.memo_cache_sentinel"), d = Symbol.for("react.view_transition"), x = Symbol.for("react.recoverable"), Y = Symbol.iterator;
+  function G(l) {
+    return l === null || typeof l != "object" ? null : (l = Y && l[Y] || l["@@iterator"], typeof l == "function" ? l : null);
   }
   var il = Symbol.for("react.client.reference");
   function cl(l) {
@@ -3177,7 +3177,7 @@ Error generating stack: ` + a.message + `
           case rl:
             return o = sa(o), E(h, o, v);
         }
-        if (ol(o) || Y(o))
+        if (ol(o) || G(o))
           return o = ea(
             o,
             h.mode,
@@ -3209,7 +3209,7 @@ Error generating stack: ` + a.message + `
           case rl:
             return v = sa(v), r(h, o, v, T);
         }
-        if (ol(v) || Y(v))
+        if (ol(v) || G(v))
           return A !== null ? null : S(h, o, v, T, null);
         if (typeof v.then == "function")
           return r(
@@ -3251,7 +3251,7 @@ Error generating stack: ` + a.message + `
               A
             );
         }
-        if (ol(T) || Y(T))
+        if (ol(T) || G(T))
           return h = h.get(v) || null, S(o, h, T, A, null);
         if (typeof T.then == "function")
           return y(
@@ -3274,70 +3274,70 @@ Error generating stack: ` + a.message + `
       return null;
     }
     function z(h, o, v, T) {
-      for (var A = null, ll = null, B = o, Q = o = 0, Rl = null; B !== null && Q < v.length; Q++) {
-        B.index > Q ? (Rl = B, B = null) : Rl = B.sibling;
+      for (var A = null, ll = null, q = o, Q = o = 0, Rl = null; q !== null && Q < v.length; Q++) {
+        q.index > Q ? (Rl = q, q = null) : Rl = q.sibling;
         var nl = r(
           h,
-          B,
+          q,
           v[Q],
           T
         );
         if (nl === null) {
-          B === null && (B = Rl);
+          q === null && (q = Rl);
           break;
         }
-        l && B && nl.alternate === null && t(h, B), o = n(nl, o, Q), ll === null ? A = nl : ll.sibling = nl, ll = nl, B = Rl;
+        l && q && nl.alternate === null && t(h, q), o = n(nl, o, Q), ll === null ? A = nl : ll.sibling = nl, ll = nl, q = Rl;
       }
       if (Q === v.length)
-        return e(h, B), F && se(h, Q), A;
-      if (B === null) {
+        return e(h, q), F && se(h, Q), A;
+      if (q === null) {
         for (; Q < v.length; Q++)
-          B = E(h, v[Q], T), B !== null && (o = n(
-            B,
+          q = E(h, v[Q], T), q !== null && (o = n(
+            q,
             o,
             Q
-          ), ll === null ? A = B : ll.sibling = B, ll = B);
+          ), ll === null ? A = q : ll.sibling = q, ll = q);
         return F && se(h, Q), A;
       }
-      for (B = a(B); Q < v.length; Q++)
+      for (q = a(q); Q < v.length; Q++)
         Rl = y(
-          B,
+          q,
           h,
           Q,
           v[Q],
           T
-        ), Rl !== null && (l && (nl = Rl.alternate, nl !== null && B.delete(nl.key === null ? Q : nl.key)), o = n(
+        ), Rl !== null && (l && (nl = Rl.alternate, nl !== null && q.delete(nl.key === null ? Q : nl.key)), o = n(
           Rl,
           o,
           Q
         ), ll === null ? A = Rl : ll.sibling = Rl, ll = Rl);
-      return l && B.forEach(function(Je) {
+      return l && q.forEach(function(Je) {
         return t(h, Je);
       }), F && se(h, Q), A;
     }
     function M(h, o, v, T) {
       if (v == null) throw Error(g(151));
-      for (var A = null, ll = null, B = o, Q = o = 0, Rl = null, nl = v.next(); B !== null && !nl.done; Q++, nl = v.next()) {
-        B.index > Q ? (Rl = B, B = null) : Rl = B.sibling;
-        var Je = r(h, B, nl.value, T);
+      for (var A = null, ll = null, q = o, Q = o = 0, Rl = null, nl = v.next(); q !== null && !nl.done; Q++, nl = v.next()) {
+        q.index > Q ? (Rl = q, q = null) : Rl = q.sibling;
+        var Je = r(h, q, nl.value, T);
         if (Je === null) {
-          B === null && (B = Rl);
+          q === null && (q = Rl);
           break;
         }
-        l && B && Je.alternate === null && t(h, B), o = n(Je, o, Q), ll === null ? A = Je : ll.sibling = Je, ll = Je, B = Rl;
+        l && q && Je.alternate === null && t(h, q), o = n(Je, o, Q), ll === null ? A = Je : ll.sibling = Je, ll = Je, q = Rl;
       }
       if (nl.done)
-        return e(h, B), F && se(h, Q), A;
-      if (B === null) {
+        return e(h, q), F && se(h, Q), A;
+      if (q === null) {
         for (; !nl.done; Q++, nl = v.next())
           nl = E(h, nl.value, T), nl !== null && (o = n(nl, o, Q), ll === null ? A = nl : ll.sibling = nl, ll = nl);
         return F && se(h, Q), A;
       }
-      for (B = a(B); !nl.done; Q++, nl = v.next())
-        nl = y(B, h, Q, nl.value, T), nl !== null && (l && (Rl = nl.alternate, Rl !== null && B.delete(
+      for (q = a(q); !nl.done; Q++, nl = v.next())
+        nl = y(q, h, Q, nl.value, T), nl !== null && (l && (Rl = nl.alternate, Rl !== null && q.delete(
           Rl.key === null ? Q : Rl.key
         )), o = n(nl, o, Q), ll === null ? A = nl : ll.sibling = nl, ll = nl);
-      return l && B.forEach(function(ny) {
+      return l && q.forEach(function(ny) {
         return t(h, ny);
       }), F && se(h, Q), A;
     }
@@ -3421,8 +3421,8 @@ Error generating stack: ` + a.message + `
             v,
             T
           );
-        if (Y(v)) {
-          if (A = Y(v), typeof A != "function") throw Error(g(150));
+        if (G(v)) {
+          if (A = G(v), typeof A != "function") throw Error(g(150));
           return v = A.call(v), M(
             h,
             o,
@@ -3458,9 +3458,9 @@ Error generating stack: ` + a.message + `
           T
         );
         return Ga = null, A;
-      } catch (B) {
-        if (B === Ya || B === Yn) throw B;
-        var ll = at(29, B, null, h.mode);
+      } catch (q) {
+        if (q === Ya || q === Yn) throw q;
+        var ll = at(29, q, null, h.mode);
         return ll.lanes = T, ll.return = h, ll;
       } finally {
       }
@@ -9311,7 +9311,7 @@ Error generating stack: ` + a.message + `
           case "keyup":
             xo(E, e, S);
         }
-        var B;
+        var q;
         if (cc)
           l: {
             switch (l) {
@@ -9329,13 +9329,13 @@ Error generating stack: ` + a.message + `
           }
         else
           Aa ? oo(l, e) && (Q = "onCompositionEnd") : l === "keydown" && e.keyCode === 229 && (Q = "onCompositionStart");
-        Q && (co && e.locale !== "ko" && (Aa || Q !== "onCompositionStart" ? Q === "onCompositionEnd" && Aa && (B = eo()) : (Ee = S, ec = "value" in Ee ? Ee.value : Ee.textContent, Aa = !0)), ll = _i(m, Q), 0 < ll.length && (Q = new no(
+        Q && (co && e.locale !== "ko" && (Aa || Q !== "onCompositionStart" ? Q === "onCompositionEnd" && Aa && (q = eo()) : (Ee = S, ec = "value" in Ee ? Ee.value : Ee.textContent, Aa = !0)), ll = _i(m, Q), 0 < ll.length && (Q = new no(
           Q,
           l,
           null,
           e,
           S
-        ), E.push({ event: Q, listeners: ll }), B ? Q.data = B : (B = ro(e), B !== null && (Q.data = B)))), (B = uv ? nv(l, e) : iv(l, e)) && (Q = _i(m, "onBeforeInput"), 0 < Q.length && (ll = new no(
+        ), E.push({ event: Q, listeners: ll }), q ? Q.data = q : (q = ro(e), q !== null && (Q.data = q)))), (q = uv ? nv(l, e) : iv(l, e)) && (Q = _i(m, "onBeforeInput"), 0 < Q.length && (ll = new no(
           "onBeforeInput",
           "beforeinput",
           null,
@@ -9344,7 +9344,7 @@ Error generating stack: ` + a.message + `
         ), E.push({
           event: ll,
           listeners: Q
-        }), ll.data = B)), u0(
+        }), ll.data = q)), u0(
           E,
           l,
           m,
@@ -11643,7 +11643,7 @@ Error generating stack: ` + a.message + `
       else {
         var e = t.tag;
         if (e === 13) {
-          if (l = G(t), l !== null) return l;
+          if (l = B(t), l !== null) return l;
           l = null;
         } else if (e === 31) {
           if (l = L(t), l !== null) return l;
@@ -11849,7 +11849,7 @@ Error generating stack: ` + a.message + `
       var e = N(t);
       if (e !== null) {
         if (t = e.tag, t === 13) {
-          if (t = G(e), t !== null) {
+          if (t = B(e), t !== null) {
             l.blockedOn = t, Ys(l.priority, function() {
               Zh(e);
             });
@@ -12259,11 +12259,11 @@ function _s({
             children: _.callNumber
           }
         ),
-        _.titleLines.map((N, G) => /* @__PURE__ */ f.jsx(
+        _.titleLines.map((N, B) => /* @__PURE__ */ f.jsx(
           "text",
           {
             x: "85",
-            y: 68 + G * 20,
+            y: 68 + B * 20,
             textAnchor: "middle",
             fill: _.ink,
             fontFamily: "Georgia, 'Palatino Linotype', serif",
@@ -12299,7 +12299,7 @@ function by({
   onDeclineBoard: g,
   onToggleExcludeBoard: al,
   onRefreshApproved: N,
-  onResetLive: G,
+  onResetLive: B,
   onSwitchToLive: L
 }) {
   const [k, ul] = Xl.useState(null), [H, p] = Xl.useState(!1), R = async (D) => {
@@ -12334,7 +12334,7 @@ function by({
             children: H ? "Refreshing…" : "Refresh approved boards"
           }
         ),
-        /* @__PURE__ */ f.jsx("button", { type: "button", className: "btn-ghost", onClick: G, children: "Start fresh live run" })
+        /* @__PURE__ */ f.jsx("button", { type: "button", className: "btn-ghost", onClick: B, children: "Start fresh live run" })
       ] }) })
     ] }),
     /* @__PURE__ */ f.jsx("p", { className: "section-desc", children: b === "live" ? "Each campus board lives on its own origin with its own stock format. No manifest or bridge file is fetched from a peer origin until you explicitly approve contact below (or on the agent consent card). Declining prevents any request and never reuses data." : "You are inspecting the labeled local example snapshot. Toggle Hill Book Bank off to watch NET4 overtake OS3, or switch to Live 3-Origin Mode to fetch real peer origins with per-site consent." }),
@@ -12456,24 +12456,22 @@ function py({
         ] }),
         N.length > 1 && /* @__PURE__ */ f.jsxs("div", { className: "path-picker", role: "group", "aria-label": "Alternative valid paths", children: [
           /* @__PURE__ */ f.jsx("span", { className: "path-picker__label", children: "Choose a path (policy defaults to longest):" }),
-          /* @__PURE__ */ f.jsx("div", { className: "path-picker__buttons", children: N.map((G, L) => {
-            const k = C?.pathId === G.pathId, ul = G.steps.map((H) => H.recipientLabel).join(" → ");
+          /* @__PURE__ */ f.jsx("div", { className: "path-picker__buttons", children: N.map((B, L) => {
+            const k = C?.pathId === B.pathId, ul = B.steps.map((R) => R.recipientLabel).join(" → "), H = b.bestPath?.recipientCount ?? 0, p = L === 0 ? `Longest (${B.recipientCount})` : B.recipientCount < H ? `Shorter option (${B.recipientCount})` : `Alternative (${B.recipientCount})`;
             return /* @__PURE__ */ f.jsxs(
               "button",
               {
                 type: "button",
                 className: `btn-chip ${k ? "btn-chip--active" : ""}`,
                 "aria-pressed": k,
-                onClick: () => al(b.candidate.candidateId, G.pathId),
+                onClick: () => al(b.candidate.candidateId, B.pathId),
                 children: [
-                  L === 0 ? "Longest" : "Shorter option",
-                  " (",
-                  G.recipientCount,
-                  "): ",
+                  p,
+                  ": ",
                   ul
                 ]
               },
-              G.pathId
+              B.pathId
             );
           }) })
         ] }),
@@ -12488,44 +12486,44 @@ function py({
             /* @__PURE__ */ f.jsx("p", { className: "muted-note", children: "Exact edition matching is enforced by board-owned validators; compatibility is never inferred from a similar title." })
           ] })
         ] }) : /* @__PURE__ */ f.jsxs(f.Fragment, { children: [
-          /* @__PURE__ */ f.jsx("ol", { className: "handoff-steps", children: C.steps.map((G) => {
-            const L = G.unlockedRelease, k = !!(L && _.includes(L.copyId));
+          /* @__PURE__ */ f.jsx("ol", { className: "handoff-steps", children: C.steps.map((B) => {
+            const L = B.unlockedRelease, k = !!(L && _.includes(L.copyId));
             return /* @__PURE__ */ f.jsxs("li", { className: "handoff-step", children: [
               /* @__PURE__ */ f.jsxs("div", { className: "handoff-step__visual", children: [
                 /* @__PURE__ */ f.jsxs("span", { className: "step-num", children: [
                   "STEP 0",
-                  G.stepNumber
+                  B.stepNumber
                 ] }),
-                /* @__PURE__ */ f.jsx(_s, { code: G.resourceCode, size: "step" }),
-                /* @__PURE__ */ f.jsx("code", { className: "copy-tag", children: G.copyId })
+                /* @__PURE__ */ f.jsx(_s, { code: B.resourceCode, size: "step" }),
+                /* @__PURE__ */ f.jsx("code", { className: "copy-tag", children: B.copyId })
               ] }),
               /* @__PURE__ */ f.jsxs("div", { className: "handoff-step__body", children: [
-                /* @__PURE__ */ f.jsx("p", { className: "step-origin", children: G.copyOrigin === "donor" ? "Donor copy arrives at pickup desk" : `Conditional pledge from ${G.copySourceParticipantLabel} (${G.copySourceBoardName})` }),
+                /* @__PURE__ */ f.jsx("p", { className: "step-origin", children: B.copyOrigin === "donor" ? "Donor copy arrives at pickup desk" : `Conditional pledge from ${B.copySourceParticipantLabel} (${B.copySourceBoardName})` }),
                 /* @__PURE__ */ f.jsxs("h3", { className: "step-headline", children: [
-                  /* @__PURE__ */ f.jsx("strong", { children: G.recipientLabel }),
+                  /* @__PURE__ */ f.jsx("strong", { children: B.recipientLabel }),
                   " receives ",
-                  /* @__PURE__ */ f.jsx("strong", { children: G.resourceCode })
+                  /* @__PURE__ */ f.jsx("strong", { children: B.resourceCode })
                 ] }),
                 /* @__PURE__ */ f.jsxs("p", { className: "step-source", children: [
                   "Fact supplied by ",
-                  /* @__PURE__ */ f.jsx("strong", { children: G.recipientBoardName }),
+                  /* @__PURE__ */ f.jsx("strong", { children: B.recipientBoardName }),
                   " ·",
                   " ",
-                  /* @__PURE__ */ f.jsx("code", { children: G.recipientRequestId }),
+                  /* @__PURE__ */ f.jsx("code", { children: B.recipientRequestId }),
                   " · rev",
                   " ",
-                  /* @__PURE__ */ f.jsx("code", { children: G.recipientSourceRevision }),
+                  /* @__PURE__ */ f.jsx("code", { children: B.recipientSourceRevision }),
                   " · Wait order #",
-                  G.waitOrder
+                  B.waitOrder
                 ] }),
                 /* @__PURE__ */ f.jsxs("p", { className: "step-rule", children: [
                   "Matched rule: ",
-                  /* @__PURE__ */ f.jsx("span", { children: G.eligibilityEvidence.requestedRule })
+                  /* @__PURE__ */ f.jsx("span", { children: B.eligibilityEvidence.requestedRule })
                 ] }),
-                G.competingRecipientsByWaitOrder.length > 0 && /* @__PURE__ */ f.jsxs("p", { className: "step-competing", children: [
+                B.competingRecipientsByWaitOrder.length > 0 && /* @__PURE__ */ f.jsxs("p", { className: "step-competing", children: [
                   "Other eligible requests by wait order:",
                   " ",
-                  G.competingRecipientsByWaitOrder.map((ul) => `${ul.participantLabel} (#${ul.waitOrder}, ${ul.boardName})`).join(" · ")
+                  B.competingRecipientsByWaitOrder.map((ul) => `${ul.participantLabel} (#${ul.waitOrder}, ${ul.boardName})`).join(" · ")
                 ] }),
                 /* @__PURE__ */ f.jsx("div", { className: "step-release", children: L ? /* @__PURE__ */ f.jsxs("div", { className: `release-box ${k ? "release-box--dropped" : ""}`, children: [
                   /* @__PURE__ */ f.jsxs("div", { children: [
@@ -12546,16 +12544,16 @@ function py({
                       className: `btn-whatif ${k ? "btn-whatif--active" : ""}`,
                       "aria-pressed": k,
                       onClick: () => g(L.copyId),
-                      children: k ? `Restore ${G.recipientLabel}'s pledge` : "What if this pledge falls through?"
+                      children: k ? `Restore ${B.recipientLabel}'s pledge` : "What if this pledge falls through?"
                     }
                   )
                 ] }) : /* @__PURE__ */ f.jsxs("p", { className: "release-none", children: [
                   "No outgoing pledge — ",
-                  G.recipientLabel,
+                  B.recipientLabel,
                   " participates with nothing to give."
                 ] }) })
               ] })
-            ] }, G.recipientRequestId);
+            ] }, B.recipientRequestId);
           }) }),
           /* @__PURE__ */ f.jsxs("div", { className: "blocked-card", role: "status", children: [
             /* @__PURE__ */ f.jsx("span", { className: "blocked-card__code", children: C.blockedContinuation.code }),
@@ -12630,10 +12628,10 @@ function Ty({ open: b, onClose: C, snapshot: _ }) {
               /* @__PURE__ */ f.jsx("code", { children: N.sourceRevision || "none" }),
               N.fetchedUrls?.manifest && /* @__PURE__ */ f.jsxs("div", { className: "sub-meta", children: [
                 "Manifest: ",
-                /* @__PURE__ */ f.jsx("code", { children: N.fetchedUrls.manifest }),
+                /* @__PURE__ */ f.jsx("code", { children: new URL(N.fetchedUrls.manifest).href }),
                 /* @__PURE__ */ f.jsx("br", {}),
                 "Network: ",
-                /* @__PURE__ */ f.jsx("code", { children: N.fetchedUrls.hocon })
+                /* @__PURE__ */ f.jsx("code", { children: N.fetchedUrls.hocon ? new URL(N.fetchedUrls.hocon).href : "" })
               ] })
             ] }, N.boardId)) })
           ] }),
@@ -12666,14 +12664,14 @@ function Ty({ open: b, onClose: C, snapshot: _ }) {
           /* @__PURE__ */ f.jsxs("section", { className: "drawer-block", children: [
             /* @__PURE__ */ f.jsx("h2", { children: "Matched & Rejected Edition Rules" }),
             /* @__PURE__ */ f.jsxs("ul", { className: "provenance-list", children: [
-              (_.mode === "example" ? _.plan.evaluations.flatMap((N) => N.bestPath?.steps || []) : _.evidence.records).map((N, G) => "eligibilityEvidence" in N ? /* @__PURE__ */ f.jsxs("li", { children: [
+              (_.mode === "example" ? _.plan.evaluations.flatMap((N) => N.bestPath?.steps || []) : _.evidence.records).map((N, B) => "eligibilityEvidence" in N ? /* @__PURE__ */ f.jsxs("li", { children: [
                 /* @__PURE__ */ f.jsxs("strong", { children: [
                   N.recipientBoardName,
                   ":"
                 ] }),
                 " ",
                 N.eligibilityEvidence.requestedRule
-              ] }, `step-${G}`) : /* @__PURE__ */ f.jsxs("li", { children: [
+              ] }, `step-${B}`) : /* @__PURE__ */ f.jsxs("li", { children: [
                 /* @__PURE__ */ f.jsxs("strong", { children: [
                   N.boardName,
                   ":"
@@ -12733,10 +12731,10 @@ function Ey({
   onCheckDraft: g,
   onSaveDraft: al
 }) {
-  const N = Xl.useRef(null), G = _.selectedEval?.candidate.resourceCode && ["OS3", "NET4", "CPP5", "DB2"].includes(_.selectedEval.candidate.resourceCode) ? _.selectedEval.candidate.resourceCode : "OS3", [L, k] = Xl.useState("Alumni Donor"), [ul, H] = Xl.useState(G), [p, R] = Xl.useState(""), [j, D] = Xl.useState("edit"), [xl, tl] = Xl.useState(""), [Sl, kl] = Xl.useState(null);
+  const N = Xl.useRef(null), B = _.selectedEval?.candidate.resourceCode && ["OS3", "NET4", "CPP5", "DB2"].includes(_.selectedEval.candidate.resourceCode) ? _.selectedEval.candidate.resourceCode : "OS3", [L, k] = Xl.useState("Alumni Donor"), [ul, H] = Xl.useState(B), [p, R] = Xl.useState(""), [j, D] = Xl.useState("edit"), [xl, tl] = Xl.useState(""), [Sl, kl] = Xl.useState(null);
   Xl.useEffect(() => {
-    H(G);
-  }, [G, b]), Xl.useEffect(() => {
+    H(B);
+  }, [B, b]), Xl.useEffect(() => {
     const el = N.current;
     el && (b && !el.open ? (D("edit"), tl(""), kl(null), el.showModal()) : !b && el.open && el.close());
   }, [b]);
@@ -12967,7 +12965,7 @@ const xy = [
 function _y() {
   const [b, C] = Xl.useState(() => Ql.page.getUiSnapshot()), [_, g] = Xl.useState(!1), [al, N] = Xl.useState(!1);
   Xl.useEffect(() => (C(Ql.page.getUiSnapshot()), Ql.page.subscribe((j) => C(j))), []);
-  const G = b.boards.filter(
+  const B = b.boards.filter(
     (j) => !j.excluded && (j.status === "local_connected" || j.status === "approved_connected" || j.status === "snapshot")
   ).length, L = b.plan.evaluations.find(
     (j) => j.candidate.candidateId === b.plan.recommendedCandidateId
@@ -12975,7 +12973,7 @@ function _y() {
     (j) => j.boardId === "hill-book-bank" && (j.excluded || j.status === "declined")
   );
   let p = "", R = "";
-  return b.isTestingOs2 && L ? (p = `With Operating Systems 2nd edition (OS2), ${L.candidate.label} (${L.candidate.resourceCode}) wins with ${L.maxRecipients} possible recipients.`, R = "Town Shelf's exact-edition validator confirmed OS2 does not satisfy Azo's OS3 request (0 recipients).") : H && L ? (p = `Without Hill Book Bank, ${L.candidate.label} (${L.candidate.resourceCode}) becomes the strongest option (${L.maxRecipients} possible recipients).`, R = "OS3 now stops at Azo because Hill Book Bank's DB2 → NET4 link is unavailable or declined; declined data is never reused.") : b.session.droppedPledgeCopyIds.length > 0 && L ? (p = k ? `Without that pledge, ${b.plan.tiedWinnerIds.length} options tie at ${L.maxRecipients} possible recipients each.` : `Without that pledge, ${L.candidate.resourceCode} reaches ${L.maxRecipients} possible recipients.`, R = "Scenario simulation only — the source campus board's published record was not edited or withdrawn.") : G < 3 ? (p = `Partial view: ${G} of 3 campus boards connected (${b.plan.activeBoardIds.join(", ")}).`, R = "Approve Hill Book Bank & River Exchange below for real three-origin handoffs, or click Explore the example to inspect the full 4-student chain immediately with no key.") : L && (p = `${L.candidate.label} (${L.candidate.resourceCode}) has ${L.directRequestCount} direct request, yet could reach ${L.maxRecipients} students.`, R = "The least requested title starts the longest chain: 1 donated copy plus 3 voluntary conditional pledges across three independent campus boards."), /* @__PURE__ */ f.jsxs("div", { className: "exhibition-shell", children: [
+  return b.isTestingOs2 && L ? (p = `With Operating Systems 2nd edition (OS2), ${L.candidate.label} (${L.candidate.resourceCode}) wins with ${L.maxRecipients} possible recipients.`, R = "Town Shelf's exact-edition validator confirmed OS2 does not satisfy Azo's OS3 request (0 recipients).") : H && L ? (p = `Without Hill Book Bank, ${L.candidate.label} (${L.candidate.resourceCode}) becomes the strongest option (${L.maxRecipients} possible recipients).`, R = "OS3 now stops at Azo because Hill Book Bank's DB2 → NET4 link is unavailable or declined; declined data is never reused.") : b.session.droppedPledgeCopyIds.length > 0 && L ? (p = k ? `Without that pledge, ${b.plan.tiedWinnerIds.length} options tie at ${L.maxRecipients} possible recipients each.` : `Without that pledge, ${L.candidate.resourceCode} reaches ${L.maxRecipients} possible recipients.`, R = "Scenario simulation only — the source campus board's published record was not edited or withdrawn.") : B < 3 ? (p = `Partial view: ${B} of 3 campus boards connected (${b.plan.activeBoardIds.join(", ")}).`, R = "Approve Hill Book Bank & River Exchange below for real three-origin handoffs, or click Explore the example to inspect the full 4-student chain immediately with no key.") : L && (p = `${L.candidate.label} (${L.candidate.resourceCode}) has ${L.directRequestCount} direct request, yet could reach ${L.maxRecipients} students.`, R = "The least requested title starts the longest chain: 1 donated copy plus 3 voluntary conditional pledges across three independent campus boards."), /* @__PURE__ */ f.jsxs("div", { className: "exhibition-shell", children: [
     /* @__PURE__ */ f.jsx("div", { className: "visually-hidden", "aria-live": "polite", "aria-atomic": "true", children: b.session.statusAnnouncement }),
     /* @__PURE__ */ f.jsx("header", { className: "site-header", children: /* @__PURE__ */ f.jsxs("div", { className: "container masthead", children: [
       /* @__PURE__ */ f.jsxs("div", { className: "masthead__left", children: [
@@ -12992,7 +12990,7 @@ function _y() {
             "span",
             {
               className: `mode-badge ${b.mode === "example" ? "mode-badge--example" : "mode-badge--live"}`,
-              children: b.mode === "example" ? "Example mode · Local snapshot (no key)" : `Live campus network · ${G}/3 boards`
+              children: b.mode === "example" ? "Example mode · Local snapshot (no key)" : `Live campus network · ${B}/3 boards`
             }
           )
         ] })

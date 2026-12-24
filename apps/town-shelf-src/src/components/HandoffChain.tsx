@@ -59,6 +59,13 @@ export function HandoffChain({
             {allPaths.map((p, idx) => {
               const active = selectedPath?.pathId === p.pathId;
               const summary = p.steps.map((s) => s.recipientLabel).join(" → ");
+              const bestLen = evaluation.bestPath?.recipientCount ?? 0;
+              const prefix =
+                idx === 0
+                  ? `Longest (${p.recipientCount})`
+                  : p.recipientCount < bestLen
+                    ? `Shorter option (${p.recipientCount})`
+                    : `Alternative (${p.recipientCount})`;
               return (
                 <button
                   key={p.pathId}
@@ -67,7 +74,7 @@ export function HandoffChain({
                   aria-pressed={active}
                   onClick={() => onSelectPath(evaluation.candidate.candidateId, p.pathId)}
                 >
-                  {idx === 0 ? "Longest" : "Shorter option"} ({p.recipientCount}): {summary}
+                  {prefix}: {summary}
                 </button>
               );
             })}

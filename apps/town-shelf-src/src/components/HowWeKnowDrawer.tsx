@@ -80,9 +80,9 @@ export function HowWeKnowDrawer({ open, onClose, snapshot }: HowWeKnowDrawerProp
                   <code>{b.networkUrl}</code> · rev <code>{b.sourceRevision || "none"}</code>
                   {b.fetchedUrls?.manifest && (
                     <div className="sub-meta">
-                      Manifest: <code>{b.fetchedUrls.manifest}</code>
+                      Manifest: <code>{new URL(b.fetchedUrls.manifest).href}</code>
                       <br />
-                      Network: <code>{b.fetchedUrls.hocon}</code>
+                      Network: <code>{b.fetchedUrls.hocon ? new URL(b.fetchedUrls.hocon).href : ""}</code>
                     </div>
                   )}
                 </li>
