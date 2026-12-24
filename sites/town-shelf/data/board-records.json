@@ -1,0 +1,108 @@
+{
+  "boardId": "town-shelf",
+  "boardName": "Town Shelf",
+  "campusLabel": "Central Kohima Campus · Main Book Bank & Donor Planner",
+  "stockFormat": "exact-edition-codes",
+  "sourceRevision": "town-2026.10.14-r1",
+  "eventId": "EVT-2026-AUTUMN-KHM",
+  "eventName": "Autumn Campus Exchange Day",
+  "pickupPoint": "Kohima Commons · Desk A",
+  "policySummary": "Demo records · Proposed handoffs only. Pledges are voluntary and conditional on receiving a needed textbook. Owning a book is never a requirement for requesting one.",
+  "catalog": [
+    {
+      "code": "OS3",
+      "title": "Operating Systems",
+      "edition": 3,
+      "editionLabel": "3rd edition",
+      "subject": "Systems",
+      "callNumber": "QA76.76 · OS3",
+      "activeForEvent": true
+    },
+    {
+      "code": "OS2",
+      "title": "Operating Systems",
+      "edition": 2,
+      "editionLabel": "2nd edition",
+      "subject": "Systems (Legacy)",
+      "callNumber": "QA76.76 · OS2",
+      "activeForEvent": false,
+      "incompatibleWith": ["OS3"],
+      "incompatibleNote": "Operating Systems 2nd edition (OS2) does not satisfy Azo's Operating Systems 3rd edition (OS3) request."
+    },
+    {
+      "code": "DB2",
+      "title": "Database Systems",
+      "edition": 2,
+      "editionLabel": "2nd edition",
+      "subject": "Data",
+      "callNumber": "QA76.9 · DB2",
+      "activeForEvent": true
+    },
+    {
+      "code": "NET4",
+      "title": "Computer Networks",
+      "edition": 4,
+      "editionLabel": "4th edition",
+      "subject": "Networks",
+      "callNumber": "TK5105 · NET4",
+      "activeForEvent": true
+    },
+    {
+      "code": "CPP5",
+      "title": "C++ Foundations",
+      "edition": 5,
+      "editionLabel": "5th edition",
+      "subject": "Programming",
+      "callNumber": "QA76.73 · CPP5",
+      "activeForEvent": true
+    }
+  ],
+  "ambiguousQueries": [
+    "Operating Systems",
+    "Database Systems",
+    "Computer Networks",
+    "C++",
+    "C++ Foundations",
+    "OS",
+    "DB",
+    "NET"
+  ],
+  "rawRequests": [
+    {
+      "requestId": "req-town-azo",
+      "participantId": "student-azo",
+      "participantLabel": "Azo",
+      "needsCode": "OS3",
+      "pledgeState": "active_conditional",
+      "releasesCode": "DB2",
+      "releaseCopyId": "copy-town-db2-azo",
+      "waitOrder": 2,
+      "requestedAt": "2026-10-01T09:15:00Z",
+      "eligible": true
+    },
+    {
+      "requestId": "req-town-meren",
+      "participantId": "student-meren",
+      "participantLabel": "Meren",
+      "needsCode": "CPP5",
+      "pledgeState": "none",
+      "releasesCode": null,
+      "releaseCopyId": null,
+      "waitOrder": 1,
+      "requestedAt": "2026-10-01T08:00:00Z",
+      "eligible": true
+    },
+    {
+      "requestId": "req-town-senti",
+      "participantId": "student-senti",
+      "participantLabel": "Senti",
+      "needsCode": "NET4",
+      "pledgeState": "none",
+      "releasesCode": null,
+      "releaseCopyId": null,
+      "waitOrder": 5,
+      "requestedAt": "2026-10-02T10:30:00Z",
+      "eligible": true
+    }
+  ]
+}
