@@ -21,7 +21,7 @@ test("InferenceRelayServer enforces fixed models, rejects visitor Authorization 
     upstreamApiKey: "secret-server-key-never-return",
     allowedModels: ["alibaba/qwen3.8-flash"],
     maxTokens: 512,
-    rateLimitPerMin: 2,
+    rateLimitPerMin: 3,
     fetchImpl: fakeFetch,
   });
 
