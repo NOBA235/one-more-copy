@@ -1,0 +1,32 @@
+Partner network: http://127.0.0.1:8080/town_shelf
+Caller origin: any site. Pass --origin <this site's origin> to check yours.
+Read: http://127.0.0.1:8080/agent-manifest.json (200)
+Read: http://127.0.0.1:8080/town_shelf.network.json (200)
+Read: http://127.0.0.1:8080/links.json (200)
+Read: http://127.0.0.1:8080/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:8080/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:8080/bridge/agent-manifest.json (200)
+Read: http://127.0.0.1:8080/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://127.0.0.1:8080/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the Town Shelf (One More Copy) website. You help donors plan which single textbook copy could start the longest proposed handoff chain across independent campus book banks."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - town_planner_assistant (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action get_board_state, if the partner's bridge shares it with this site
+      website action compare_options, if the partner's bridge shares it with this site
+      website action save_draft_plan, if the partner's bridge shares it with this site
+      partner network http://localhost:8081/hill_book_bank (asks the visitor first)
+      partner network http://[::1]:8083/river_exchange (asks the visitor first)
+  - town_eligibility_specialist: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_board_state, if the partner's bridge shares it with this site
+      website action validate_catalog_edition, if the partner's bridge shares it with this site
+  links.json: none
+
+A site that calls this network adds:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:8080"
+  tools of the calling agent: "http://127.0.0.1:8080/town_shelf"
+  link_labels in the .hocon: "http://127.0.0.1:8080/town_shelf": "One More Copy · Town Shelf" (suggested; write your own)
+  Tool name the model sees: town_shelf
+
+OK: http://127.0.0.1:8080/town_shelf can be called from other sites.

@@ -60,9 +60,9 @@ function startScriptedOpenAiRouter() {
       calls.push({
         model: body.model,
         auth: req.headers.authorization || "",
-        agentHint: sys.includes("Hill Book Bank")
+        agentHint: sys.includes("You are the assistant on the Hill Book Bank website.")
           ? "hill"
-          : sys.includes("River Exchange")
+          : sys.includes("You are the assistant on the River Exchange website.")
             ? "river"
             : "town",
         toolCount: (body.tools || []).length,
@@ -70,7 +70,7 @@ function startScriptedOpenAiRouter() {
       });
 
       let reply;
-      if (sys.includes("Hill Book Bank")) {
+      if (sys.includes("You are the assistant on the Hill Book Bank website.")) {
         if (!hasToolResult) {
           reply = {
             role: "assistant",
@@ -313,7 +313,10 @@ test("Full Three-Origin Chrome E2E Verification", { timeout: 120000 }, async (t)
     );
     assert.equal(updatedOs3Reach, "2", "Live partner edit must immediately drop OS3 reach to 2 with no planner redeploy!");
 
-    // Restore original Hill file before live agent chat test
+    // Wait for first refresh button cycle to settle, then restore original Hill file and refresh again
+    await browser.waitFor(() =>
+      browser.eval(`[...document.querySelectorAll('.boards-head-actions button')].some(b => b.textContent.includes('Refresh approved boards') && !b.disabled)`),
+    );
     await writeFile(hillDataFile, originalHillJson);
     await browser.eval(`
       [...document.querySelectorAll('.boards-head-actions button')].find(b => b.textContent.includes('Refresh approved boards')).click()
@@ -321,27 +324,39 @@ test("Full Three-Origin Chrome E2E Verification", { timeout: 120000 }, async (t)
     await browser.waitFor(() =>
       browser.eval(`document.querySelector('.book-card .metric--impact .metric__value')?.textContent?.trim() === '4'`),
     );
+    await browser.waitFor(() =>
+      browser.eval(`[...document.querySelectorAll('.boards-head-actions button')].some(b => b.textContent.includes('Refresh approved boards') && !b.disabled)`),
+    );
     t.diagnostic("PASS 6: Live partner file edit + Refresh updated plan with ZERO planner redeploy.");
 
-    // 7. Live Neuro SAN multi-agent chat execution through real runtime consent card, peer on caller's model,
-    //    no credentials leaked to peer, grounded UI update, and Save Proposal cancel vs confirm!
-    await browser.eval(`
-      [...document.querySelectorAll('.boards-head-actions button')].find(b => b.textContent.includes('Start fresh live run')).click()
-    `);
-    const hillLogCountBeforeChat = (await readJsonLines(servers.hillLog)).length;
-
-    // Configure Town Shelf's engine to talk to our local scripted OpenAI-compatible router with a sentinel BYOK key
-    const fakeKey = "sk-test-sentinel-key-never-leak-to-peer-999";
+    // 7. Live Neuro SAN multi-agent chat execution through real runtime settings panel, consent card,
+    //    peer on caller's model, zero credentials leaked to peer, grounded UI update, and Save Proposal cancel vs confirm!
+    const fakeKey = "test-sentinel-key-never-leak-to-peer-999";
     await browser.eval(`
       (() => {
-        const { engine } = window.__nsweb;
-        engine.byokKey = ${JSON.stringify(fakeKey)};
-        engine.routerOverride = ${JSON.stringify(mockRouterUrl)};
-        engine.modelOverride = "alibaba/qwen3.8-flash";
-        engine.userRouter = { baseUrl: ${JSON.stringify(mockRouterUrl)}, mock: false, publisherFunded: false };
-        engine.top.llm.baseUrl = ${JSON.stringify(mockRouterUrl)};
-        engine.top.llm.apiKey = ${JSON.stringify(fakeKey)};
-        engine.top.llm.mock = false;
+        for (const d of document.querySelectorAll('#agent-app details')) d.open = true;
+        const routerEl = document.querySelector('#ns-router');
+        const modelEl = document.querySelector('#ns-model');
+        const keyEl = document.querySelector('#ns-key');
+        routerEl.value = ${JSON.stringify(mockRouterUrl)};
+        routerEl.dispatchEvent(new Event('input', { bubbles: true }));
+        modelEl.value = "alibaba/qwen3.8-flash";
+        modelEl.dispatchEvent(new Event('input', { bubbles: true }));
+        keyEl.value = ${JSON.stringify(fakeKey)};
+        keyEl.dispatchEvent(new Event('input', { bubbles: true }));
+        document.querySelector('#ns-apply').click();
+      })()
+    `);
+
+    // #ns-apply validates /models, saves the BYOK profile, and reloads the page!
+    await browser.waitFor(
+      () => browser.eval(`window.__nsweb?.engine?.byokKey === ${JSON.stringify(fakeKey)} && Boolean(window.__nsweb?.engine?.top)`),
+      15000,
+    );
+    const hillLogCountBeforeChat = (await readJsonLines(servers.hillLog)).length;
+
+    await browser.eval(`
+      (() => {
         const input = document.querySelector('#ns-input');
         input.value = "Which book should I give and save a proposal?";
         input.dispatchEvent(new Event('input', { bubbles: true }));

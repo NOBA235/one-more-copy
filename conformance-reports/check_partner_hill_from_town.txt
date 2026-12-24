@@ -1,0 +1,30 @@
+Partner network: http://localhost:8081/hill_book_bank
+Caller origin: http://127.0.0.1:8080
+Read: http://localhost:8081/agent-manifest.json (200)
+Read: http://localhost:8081/hill_book_bank.network.json (200)
+Read: http://localhost:8081/links.json (200)
+Read: http://localhost:8081/bridge/action-bridge.html (200)
+Read: http://localhost:8081/runtime/action-bridge.js (200)
+Read: http://localhost:8081/bridge/agent-manifest.json (200)
+Read: http://localhost:8081/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://localhost:8081/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the Hill Book Bank website. You help students, donors, and approved campus book-bank networks read Hill Book Bank's course-labeled textbook requests, conditional pledges, and syllabus edition mappings."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - hill_board_assistant (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action get_board_state, if the partner's bridge shares it with this site
+      website action validate_course_label, if the partner's bridge shares it with this site
+      website action save_draft_inquiry, if the partner's bridge shares it with this site
+  - hill_catalog_validator: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_board_state, if the partner's bridge shares it with this site
+      website action validate_course_label, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://localhost:8081"
+  tools of the calling agent: "http://localhost:8081/hill_book_bank"
+  link_labels in the .hocon: "http://localhost:8081/hill_book_bank": "Hill Book Bank Assistant" (suggested; write your own)
+  Tool name the model sees: hill_book_bank
+
+OK: http://localhost:8081/hill_book_bank can be called from http://127.0.0.1:8080.

@@ -158,7 +158,8 @@ export class TownPage {
     this.sessions.live.statusAnnouncement = "Fresh live run started. Peer boards require approval before contact.";
     if (this.runtimeEngine) {
       this.runtimeEngine.consent?.clear();
-      this.runtimeEngine.registry?.sessions?.clear?.();
+      this.runtimeEngine.registry?.cache?.clear?.();
+      this.runtimeEngine.actions?.remoteLoads?.clear?.();
     }
     this.notify();
     return { ok: true };

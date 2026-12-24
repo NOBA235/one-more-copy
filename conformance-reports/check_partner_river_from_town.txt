@@ -1,0 +1,30 @@
+Partner network: http://[::1]:8083/river_exchange
+Caller origin: http://127.0.0.1:8080
+Read: http://[::1]:8083/agent-manifest.json (200)
+Read: http://[::1]:8083/river_exchange.network.json (200)
+Read: http://[::1]:8083/links.json (200)
+Read: http://[::1]:8083/bridge/action-bridge.html (200)
+Read: http://[::1]:8083/runtime/action-bridge.js (200)
+Read: http://[::1]:8083/bridge/agent-manifest.json (200)
+Read: http://[::1]:8083/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://[::1]:8083/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the River Exchange website. You help students, donors, and approved campus book-bank networks inspect River Exchange's title-and-edition textbook requests, conditional pledges, and strict edition compatibility rules."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - river_board_assistant (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action get_board_state, if the partner's bridge shares it with this site
+      website action validate_title_edition, if the partner's bridge shares it with this site
+      website action save_draft_inquiry, if the partner's bridge shares it with this site
+  - river_edition_validator: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_board_state, if the partner's bridge shares it with this site
+      website action validate_title_edition, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://[::1]:8083"
+  tools of the calling agent: "http://[::1]:8083/river_exchange"
+  link_labels in the .hocon: "http://[::1]:8083/river_exchange": "River Exchange Assistant" (suggested; write your own)
+  Tool name the model sees: river_exchange
+
+OK: http://[::1]:8083/river_exchange can be called from http://127.0.0.1:8080.
