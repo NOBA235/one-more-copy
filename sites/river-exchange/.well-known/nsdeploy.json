@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "river_exchange",
+      "front_man": "river_board_assistant",
+      "aliases": [
+        "river_exchange",
+        "river_board_assistant"
+      ],
+      "url": "river_exchange"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

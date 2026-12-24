@@ -1,0 +1,32 @@
+{
+  "name": "one-more-copy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One More Copy — Open Agentic Web textbook handoff planner for student-run campus book banks.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/relay-core",
+    "apps/town-shelf-src"
+  ],
+  "scripts": {
+    "build:core": "npm --workspace=packages/relay-core run build",
+    "build:ui": "npm --workspace=apps/town-shelf-src run build",
+    "build:networks": "node scripts/build-networks.mjs",
+    "build": "npm run build:core && npm run build:ui && npm run build:networks",
+    "check:networks": "node scripts/build-networks.mjs --check",
+    "start": "node scripts/start-all.mjs",
+    "start:relay": "node scripts/start-all.mjs --with-relay",
+    "test:core": "node --test \"packages/relay-core/tests/*.test.mjs\"",
+    "test:sites": "node --test \"sites/hill-book-bank/tests/*.test.mjs\" \"sites/river-exchange/tests/*.test.mjs\" \"sites/town-shelf/tests/*.test.mjs\"",
+    "test:relay": "node --test \"relay/tests/*.test.mjs\"",
+    "test:e2e": "node --test \"e2e/browser-three-origin.test.mjs\"",
+    "test": "node scripts/run-all-tests.mjs",
+    "verify:conformance": "node scripts/run-conformance.mjs",
+    "build:deploy": "node scripts/build-deployment.mjs deploy-out",
+    "screenshots": "node e2e/capture-screenshots.mjs"
+  }
+}

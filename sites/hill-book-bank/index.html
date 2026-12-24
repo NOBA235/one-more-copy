@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hill Book Bank · Campus Exchange Board</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/hill-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to board catalog</a>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <div>
+        <p class="stamp-kicker">Demo records · Proposed handoffs · First Peer Origin</p>
+        <h1>Hill Book Bank</h1>
+        <p class="subtitle">Upper Ridge Campus textbook board using local <strong>course labels</strong> mapped through a published syllabus table.</p>
+      </div>
+      <div class="catalog-stamp" aria-label="Board catalog stamp">
+        <span class="stamp-row"><strong>BOARD</strong> <code>hill-book-bank</code></span>
+        <span class="stamp-row"><strong>REV</strong> <code id="source-revision">hill-2026.10.14-r1</code></span>
+        <span class="stamp-row"><strong>EVENT</strong> <code>EVT-2026-AUTUMN-KHM</code></span>
+        <span class="stamp-row"><strong>NETWORK</strong> <code>/hill_book_bank</code></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="notice-bar" aria-label="Exchange day notice">
+      <p id="board-notice">
+        Fictional Nagaland campus demo board for <strong>Autumn Campus Exchange Day</strong>. Pledges are voluntary and conditional on receiving the requested textbook. Owning a textbook is never required to request one.
+      </p>
+      <p class="meta-line">
+        <span id="pickup-desk">Pickup point: Kohima Commons · Desk A</span>
+        <span>·</span>
+        <a id="town-planner-link" href="http://127.0.0.1:8080/">Open Town Shelf Donor Planner</a>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="requests-heading">
+      <div class="panel-head">
+        <h2 id="requests-heading">Active Course-Labeled Requests &amp; Conditional Pledges</h2>
+        <span class="tag">Stock format: Course labels</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Hill Book Bank exchange-day requests (demo records)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Student (demo)</th>
+              <th scope="col">Requested Course / Code</th>
+              <th scope="col">Conditional Pledge</th>
+              <th scope="col">Wait Order</th>
+              <th scope="col">Request ID</th>
+            </tr>
+          </thead>
+          <tbody id="board-records-body">
+            <tr>
+              <td>Livi</td>
+              <td>CS-302 · DBMS II (DB2)</td>
+              <td>Releases CS-304 · NetLab IV (NET4) after receipt</td>
+              <td>#3</td>
+              <td><code>req-hill-livi</code></td>
+            </tr>
+            <tr>
+              <td>Ili</td>
+              <td>CS-105 · Intro C++ V (CPP5)</td>
+              <td>No pledge required</td>
+              <td>#4</td>
+              <td><code>req-hill-ili</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="syllabus-heading">
+      <div class="panel-head">
+        <h2 id="syllabus-heading">Published Syllabus-to-Edition Mapping Table</h2>
+        <span class="tag">Exact edition check</span>
+      </div>
+      <p class="panel-desc">Hill Book Bank validates course labels against this table before returning records to callers. Legacy editions (such as OS Core II / OS2) are rejected for third-edition requests.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Hill Book Bank syllabus code mappings</caption>
+          <thead>
+            <tr>
+              <th scope="col">Course Label</th>
+              <th scope="col">Canonical Code</th>
+              <th scope="col">Book &amp; Edition</th>
+              <th scope="col">Exchange Status</th>
+            </tr>
+          </thead>
+          <tbody id="syllabus-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="draft-heading">
+      <h2 id="draft-heading">Save a Local Demo Inquiry</h2>
+      <p class="panel-desc">Test Hill Book Bank's local reviewable write flow (stored only in this tab; no external writes or personal details).</p>
+      <form id="draft-form" class="draft-form" novalidate>
+        <div class="field-row">
+          <label for="visitor-label">Visitor label or initials</label>
+          <input id="visitor-label" name="visitorLabel" type="text" maxlength="60" placeholder="e.g. K.T. (no email or phone)" required>
+        </div>
+        <div class="field-row">
+          <label for="course-select">Course label</label>
+          <select id="course-select" name="courseLabel">
+            <option value="DBMS II">CS-302 · DBMS II (DB2)</option>
+            <option value="NetLab IV">CS-304 · NetLab IV (NET4)</option>
+            <option value="Intro C++ V">CS-105 · Intro C++ V (CPP5)</option>
+            <option value="OS Core III">CS-301 · OS Core III (OS3)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="draft-note">Optional note</label>
+          <input id="draft-note" name="note" type="text" maxlength="240" placeholder="e.g. Bringing reference copy to Desk A">
+        </div>
+        <p id="draft-error" class="form-error" role="alert"></p>
+        <button type="submit" class="btn-primary">Save local demo inquiry</button>
+      </form>
+      <p id="draft-status" class="status-line" role="status">No local draft notes saved in this browser tab.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Hill Book Bank</h2>
+      <p>Query Hill Book Bank's published course-label catalog, inspect conditional pledges, verify syllabus edition mappings, or save a local demo inquiry through the Open Agentic Web browser runtime.</p>
+      <p class="assistant-note">Your messages and this page's catalog data go only to the LLM provider you choose in AI model settings below. Approved read-only catalog actions are shared over the action bridge with Town Shelf.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still inspect the board catalog directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Hill Book Bank · Independent Open Agentic Web Peer Site · Apache-2.0 · Demo records only</p>
+    </div>
+  </footer>
+</body>
+</html>

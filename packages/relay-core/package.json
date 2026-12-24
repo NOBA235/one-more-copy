@@ -1,0 +1,30 @@
+{
+  "name": "@one-more-copy/relay-core",
+  "version": "1.0.0",
+  "description": "Framework-independent exact bounded handoff-chain solver for conditional resource exchanges.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": "./schema/relay-input.schema.json"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../scripts/copy-relay-vendor.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

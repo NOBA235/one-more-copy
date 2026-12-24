@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>River Exchange · Campus Exchange Board</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/river-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to board catalog</a>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <div>
+        <p class="stamp-kicker">Demo records · Proposed handoffs · Second Peer Origin</p>
+        <h1>River Exchange</h1>
+        <p class="subtitle">Lower Valley College textbook board indexed by <strong>book title plus separate edition number</strong>, rejecting mismatched near-match editions.</p>
+      </div>
+      <div class="catalog-stamp" aria-label="Board catalog stamp">
+        <span class="stamp-row"><strong>BOARD</strong> <code>river-exchange</code></span>
+        <span class="stamp-row"><strong>REV</strong> <code id="source-revision">river-2026.10.14-r1</code></span>
+        <span class="stamp-row"><strong>EVENT</strong> <code>EVT-2026-AUTUMN-KHM</code></span>
+        <span class="stamp-row"><strong>NETWORK</strong> <code>/river_exchange</code></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="notice-bar" aria-label="Exchange day notice">
+      <p id="board-notice">
+        Fictional Nagaland campus demo board for <strong>Autumn Campus Exchange Day</strong>. River Exchange enforces exact title and edition matching and never substitutes older editions.
+      </p>
+      <p class="meta-line">
+        <span id="pickup-desk">Pickup point: Kohima Commons · Desk A</span>
+        <span>·</span>
+        <a id="town-planner-link" href="http://127.0.0.1:8080/">Open Town Shelf Donor Planner</a>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="requests-heading">
+      <div class="panel-head">
+        <h2 id="requests-heading">Active Title &amp; Edition Requests &amp; Conditional Pledges</h2>
+        <span class="tag">Stock format: Title + edition field</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>River Exchange exchange-day requests (demo records)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Student (demo)</th>
+              <th scope="col">Requested Title &amp; Edition</th>
+              <th scope="col">Conditional Pledge</th>
+              <th scope="col">Wait Order</th>
+              <th scope="col">Request ID</th>
+            </tr>
+          </thead>
+          <tbody id="board-records-body">
+            <tr>
+              <td>Tia</td>
+              <td>Computer Networks · 4th edition (NET4)</td>
+              <td>Releases C++ Foundations · 5th edition (CPP5) after receipt</td>
+              <td>#6</td>
+              <td><code>req-river-tia</code></td>
+            </tr>
+            <tr>
+              <td>Aren</td>
+              <td>C++ Foundations · 5th edition (CPP5)</td>
+              <td>No pledge required</td>
+              <td>#7</td>
+              <td><code>req-river-aren</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="catalog-heading">
+      <div class="panel-head">
+        <h2 id="catalog-heading">Published Edition Compatibility Ledger</h2>
+        <span class="tag">Near-match rejection enabled</span>
+      </div>
+      <p class="panel-desc">River Exchange separates title from edition integer. Near-match entries such as <em>Computer Networks, 3rd edition (NET3)</em> and <em>Operating Systems, 2nd edition (OS2)</em> are explicitly marked incompatible.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>River Exchange edition compatibility ledger</caption>
+          <thead>
+            <tr>
+              <th scope="col">Book Title</th>
+              <th scope="col">Edition</th>
+              <th scope="col">Canonical Code</th>
+              <th scope="col">Status &amp; Rule</th>
+            </tr>
+          </thead>
+          <tbody id="edition-catalog-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="draft-heading">
+      <h2 id="draft-heading">Save a Local Demo Inquiry</h2>
+      <p class="panel-desc">Test River Exchange's local reviewable write flow (stored only in this tab; no external writes or personal details).</p>
+      <form id="draft-form" class="draft-form" novalidate>
+        <div class="field-row">
+          <label for="visitor-label">Visitor label or initials</label>
+          <input id="visitor-label" name="visitorLabel" type="text" maxlength="60" placeholder="e.g. R.M. (no email or phone)" required>
+        </div>
+        <div class="field-row">
+          <label for="title-select">Textbook title</label>
+          <select id="title-select" name="title">
+            <option value="Computer Networks">Computer Networks</option>
+            <option value="C++ Foundations">C++ Foundations</option>
+            <option value="Database Systems">Database Systems</option>
+            <option value="Operating Systems">Operating Systems</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="edition-input">Exact edition number</label>
+          <input id="edition-input" name="edition" type="number" min="1" max="20" value="4" required>
+        </div>
+        <div class="field-row">
+          <label for="draft-note">Optional note</label>
+          <input id="draft-note" name="note" type="text" maxlength="240" placeholder="e.g. Checking 4th edition at Desk A">
+        </div>
+        <p id="draft-error" class="form-error" role="alert"></p>
+        <button type="submit" class="btn-primary">Save local demo inquiry</button>
+      </form>
+      <p id="draft-status" class="status-line" role="status">No local draft notes saved in this browser tab.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask River Exchange</h2>
+      <p>Query River Exchange's title-and-edition catalog, test strict near-match edition validation, inspect conditional pledges, or save a local demo inquiry through the Open Agentic Web browser runtime.</p>
+      <p class="assistant-note">Your messages and this page's catalog data go only to the LLM provider you choose in AI model settings below. Approved read-only catalog actions are shared over the action bridge with Town Shelf.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still inspect the board catalog directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>River Exchange · Independent Open Agentic Web Peer Site · Apache-2.0 · Demo records only</p>
+    </div>
+  </footer>
+</body>
+</html>

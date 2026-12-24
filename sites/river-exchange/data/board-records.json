@@ -1,0 +1,81 @@
+{
+  "boardId": "river-exchange",
+  "boardName": "River Exchange",
+  "campusLabel": "Lower Valley College · Nagaland Demo Board",
+  "stockFormat": "title-and-separate-edition-number",
+  "sourceRevision": "river-2026.10.14-r1",
+  "eventId": "EVT-2026-AUTUMN-KHM",
+  "eventName": "Autumn Campus Exchange Day",
+  "pickupPoint": "Kohima Commons · Desk A",
+  "policySummary": "Demo records · Proposed handoffs only. River Exchange indexes every textbook by exact title plus edition number and never substitutes older or nearby editions.",
+  "editionCatalog": [
+    {
+      "title": "Computer Networks",
+      "edition": 4,
+      "canonicalCode": "NET4",
+      "activeForEvent": true
+    },
+    {
+      "title": "Computer Networks",
+      "edition": 3,
+      "canonicalCode": "NET3",
+      "activeForEvent": false,
+      "incompatibleNote": "Near-match edition: 3rd edition does not satisfy 4th-edition Computer Networks requests."
+    },
+    {
+      "title": "C++ Foundations",
+      "edition": 5,
+      "canonicalCode": "CPP5",
+      "activeForEvent": true
+    },
+    {
+      "title": "Database Systems",
+      "edition": 2,
+      "canonicalCode": "DB2",
+      "activeForEvent": true
+    },
+    {
+      "title": "Operating Systems",
+      "edition": 3,
+      "canonicalCode": "OS3",
+      "activeForEvent": true
+    },
+    {
+      "title": "Operating Systems",
+      "edition": 2,
+      "canonicalCode": "OS2",
+      "activeForEvent": false,
+      "incompatibleNote": "Near-match edition: 2nd edition does not satisfy 3rd-edition Operating Systems requests."
+    }
+  ],
+  "rawRequests": [
+    {
+      "requestId": "req-river-tia",
+      "participantId": "student-tia",
+      "participantLabel": "Tia",
+      "needsTitle": "Computer Networks",
+      "needsEdition": 4,
+      "pledgeState": "active_conditional",
+      "releasesTitle": "C++ Foundations",
+      "releasesEdition": 5,
+      "releaseCopyId": "copy-river-cpp5-tia",
+      "waitOrder": 6,
+      "requestedAt": "2026-10-02T11:45:00Z",
+      "eligible": true
+    },
+    {
+      "requestId": "req-river-aren",
+      "participantId": "student-aren",
+      "participantLabel": "Aren",
+      "needsTitle": "C++ Foundations",
+      "needsEdition": 5,
+      "pledgeState": "none",
+      "releasesTitle": null,
+      "releasesEdition": null,
+      "releaseCopyId": null,
+      "waitOrder": 7,
+      "requestedAt": "2026-10-03T08:30:00Z",
+      "eligible": true
+    }
+  ]
+}

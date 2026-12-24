@@ -1,14 +1,26 @@
 .idea/
 .DS_Store
 
-# Python environments
+# Official reference checkout (never modify)
+reference/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+deploy-out/
+marrow-point-deploy/
+*.tsbuildinfo
+
+# Local secrets & logs
 .env
+.env.local
+*.log
+*.jsonl
+
+# Python environments
 .venv
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
-
-# Deployment artifacts
-marrow-point-deploy/

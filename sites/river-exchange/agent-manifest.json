@@ -1,0 +1,80 @@
+{
+  "brand": "River Exchange Assistant",
+  "networks": [
+    {
+      "name": "river_exchange",
+      "front_man": "river_board_assistant",
+      "hocon": "./river_exchange.network.json",
+      "description": "Inspect River Exchange's title-and-edition textbook requests, conditional pledges, and strict edition validation rules.",
+      "tags": [
+        "agentified-website",
+        "campus-book-bank",
+        "one-more-copy"
+      ],
+      "sample_queries": [
+        "Who needs Computer Networks 4th edition at River Exchange, and what will they release?",
+        "Does Computer Networks 3rd edition satisfy Tia's request?",
+        "List all active requests and conditional pledges on River Exchange.",
+        "Save a local demo inquiry for Computer Networks edition 4 under the initials R.M.",
+        "Can you reserve a copy or ship books to another campus?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; approved public reads are shared via the action bridge with listed caller origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "river_exchange",
+    "front_man": "river_board_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#153C34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "river_exchange",
+        "front_man": "river_board_assistant",
+        "aliases": [
+          "river_exchange",
+          "river_board_assistant"
+        ],
+        "url": "river_exchange"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_board_state",
+      "validate_title_edition",
+      "save_draft_inquiry"
+    ]
+  }
+}

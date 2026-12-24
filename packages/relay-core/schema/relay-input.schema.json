@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://one-more-copy.org/schemas/relay-input.schema.json",
+  "title": "RelayCore Planning Input",
+  "description": "Generic, domain-independent input schema for exact bounded conditional handoff planning (textbooks, school uniforms, lab kits, instruments, etc.).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "pickupPoint", "candidates", "records"],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Common exchange event identifier that all participating records must share."
+    },
+    "pickupPoint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "Common physical pickup point for the exchange day."
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "Candidate donor-supplied single copies to compare.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["candidateId", "copyId", "resourceCode", "label"],
+        "properties": {
+          "candidateId": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "copyId": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "resourceCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "subtitle": { "type": "string", "maxLength": 160 },
+          "eventId": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "pickupPoint": { "type": "string", "minLength": 1, "maxLength": 160 }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 200,
+      "description": "Schema-validated, source-qualified participant request and optional conditional release records.",
+      "items": {
+        "$ref": "#/$defs/RelayRecord"
+      }
+    },
+    "excludedBoardIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 },
+      "description": "Boards excluded or declined in the current run. Records from these boards are never eligible."
+    },
+    "droppedPledgeCopyIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 },
+      "description": "Physical copy IDs whose conditional release is hypothetically unavailable in a what-if simulation without modifying source records."
+    },
+    "staleBoardIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 },
+      "description": "Optional list of boards flagged as stale relative to expected revisions."
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxRecords": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "maxStates": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "maxDepth": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "maxDurationMs": { "type": "integer", "minimum": 1, "maximum": 5000 }
+      }
+    }
+  },
+  "$defs": {
+    "RelayRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boardId",
+        "boardName",
+        "sourceOrigin",
+        "sourceRevision",
+        "requestId",
+        "participantId",
+        "participantLabel",
+        "requestedResourceCode",
+        "eventId",
+        "pickupPoint",
+        "eligible",
+        "pledgeState",
+        "waitOrder"
+      ],
+      "properties": {
+        "boardId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "boardName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sourceOrigin": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "sourceRevision": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "participantId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "participantLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "requestedResourceCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "requestedRawLabel": { "type": "string", "maxLength": 200 },
+        "requestedRule": { "type": "string", "maxLength": 240 },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "pickupPoint": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "eligible": { "type": "boolean" },
+        "ineligibleReason": { "type": "string", "maxLength": 240 },
+        "pledgeState": {
+          "type": "string",
+          "enum": ["none", "active_conditional", "withdrawn", "unverified", "ambiguous"]
+        },
+        "releaseCopyId": { "type": ["string", "null"], "maxLength": 120 },
+        "releaseResourceCode": { "type": ["string", "null"], "maxLength": 64 },
+        "releaseRawLabel": { "type": ["string", "null"], "maxLength": 200 },
+        "releaseRule": { "type": ["string", "null"], "maxLength": 240 },
+        "waitOrder": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "requestedAt": { "type": "string", "maxLength": 64 },
+        "stale": { "type": "boolean" }
+      }
+    }
+  }
+}

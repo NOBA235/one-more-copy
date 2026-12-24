@@ -1,0 +1,93 @@
+{
+  "boardId": "hill-book-bank",
+  "boardName": "Hill Book Bank",
+  "campusLabel": "Upper Ridge Campus · Nagaland Demo Board",
+  "stockFormat": "course-labels-with-syllabus-table",
+  "sourceRevision": "hill-2026.10.14-r1",
+  "eventId": "EVT-2026-AUTUMN-KHM",
+  "eventName": "Autumn Campus Exchange Day",
+  "pickupPoint": "Kohima Commons · Desk A",
+  "policySummary": "Demo records · Proposed handoffs only. Pledges are voluntary and conditional on receiving the requested textbook. Owning a textbook is never required to request one.",
+  "syllabusTable": [
+    {
+      "courseLabel": "CS-302 · DBMS II",
+      "shortLabel": "DBMS II",
+      "canonicalCode": "DB2",
+      "title": "Database Systems",
+      "edition": 2,
+      "editionLabel": "2nd edition",
+      "activeForEvent": true
+    },
+    {
+      "courseLabel": "CS-304 · NetLab IV",
+      "shortLabel": "NetLab IV",
+      "canonicalCode": "NET4",
+      "title": "Computer Networks",
+      "edition": 4,
+      "editionLabel": "4th edition",
+      "activeForEvent": true
+    },
+    {
+      "courseLabel": "CS-105 · Intro C++ V",
+      "shortLabel": "Intro C++ V",
+      "canonicalCode": "CPP5",
+      "title": "C++ Foundations",
+      "edition": 5,
+      "editionLabel": "5th edition",
+      "activeForEvent": true
+    },
+    {
+      "courseLabel": "CS-301 · OS Core III",
+      "shortLabel": "OS Core III",
+      "canonicalCode": "OS3",
+      "title": "Operating Systems",
+      "edition": 3,
+      "editionLabel": "3rd edition",
+      "activeForEvent": true
+    },
+    {
+      "courseLabel": "CS-301 · OS Core II (Legacy)",
+      "shortLabel": "OS Core II",
+      "canonicalCode": "OS2",
+      "title": "Operating Systems",
+      "edition": 2,
+      "editionLabel": "2nd edition (incompatible with OS3)",
+      "activeForEvent": false,
+      "incompatibleWith": ["OS3"]
+    }
+  ],
+  "ambiguousLabels": [
+    "DBMS",
+    "C++",
+    "Operating Systems",
+    "Networks",
+    "CS-301",
+    "CS-105"
+  ],
+  "rawRequests": [
+    {
+      "requestId": "req-hill-livi",
+      "participantId": "student-livi",
+      "participantLabel": "Livi",
+      "needsCourseLabel": "DBMS II",
+      "pledgeState": "active_conditional",
+      "releasesCourseLabel": "NetLab IV",
+      "releaseCopyId": "copy-hill-net4-livi",
+      "waitOrder": 3,
+      "requestedAt": "2026-10-01T11:00:00Z",
+      "eligible": true
+    },
+    {
+      "requestId": "req-hill-ili",
+      "participantId": "student-ili",
+      "participantLabel": "Ili",
+      "needsCourseLabel": "Intro C++ V",
+      "pledgeState": "none",
+      "releasesCourseLabel": null,
+      "releaseCopyId": null,
+      "waitOrder": 4,
+      "requestedAt": "2026-10-01T14:20:00Z",
+      "eligible": true
+    }
+  ]
+}

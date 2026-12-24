@@ -1,0 +1,80 @@
+{
+  "brand": "Hill Book Bank Assistant",
+  "networks": [
+    {
+      "name": "hill_book_bank",
+      "front_man": "hill_board_assistant",
+      "hocon": "./hill_book_bank.network.json",
+      "description": "Inspect Hill Book Bank's course-labeled requests, conditional pledges, and syllabus-to-edition mapping table.",
+      "tags": [
+        "agentified-website",
+        "campus-book-bank",
+        "one-more-copy"
+      ],
+      "sample_queries": [
+        "Which textbook edition does DBMS II map to at Hill Book Bank, and who needs it?",
+        "List all active requests and conditional pledges on Hill Book Bank.",
+        "Does OS Core II satisfy a third-edition Operating Systems request?",
+        "Save a local demo inquiry for DBMS II under the initials K.T.",
+        "Can you reserve a copy or message Livi directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; approved public reads are shared via the action bridge with listed caller origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hill_book_bank",
+    "front_man": "hill_board_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#153C34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hill_book_bank",
+        "front_man": "hill_board_assistant",
+        "aliases": [
+          "hill_book_bank",
+          "hill_board_assistant"
+        ],
+        "url": "hill_book_bank"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_board_state",
+      "validate_course_label",
+      "save_draft_inquiry"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hill_book_bank",
+      "front_man": "hill_board_assistant",
+      "aliases": [
+        "hill_book_bank",
+        "hill_board_assistant"
+      ],
+      "url": "hill_book_bank"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
