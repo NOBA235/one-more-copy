@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One More Copy · Town Shelf Donor Planner</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/planner-ui.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to textbook comparison</a>
+
+  <div id="planner-root">
+    <!-- Progressive static fallback before React hydrates -->
+    <main id="main-content" class="container" tabindex="-1">
+      <p id="demo-banner-text">Demo records · Proposed handoffs</p>
+      <h1>Which book should I give?</h1>
+      <p>Loading Town Shelf Donor Planner…</p>
+    </main>
+  </div>
+
+  <!-- Hidden/discoverable canonical partner directory links also read by website_get_board_state -->
+  <div class="container partner-directory" aria-label="Independent campus boards">
+    <span class="directory-label">Independent campus book banks:</span>
+    <a id="link-hill-book-bank" href="http://localhost:8081/" target="_blank" rel="noopener">Hill Book Bank (localhost:8081)</a>
+    <span aria-hidden="true">·</span>
+    <a id="link-river-exchange" href="http://[::1]:8083/" target="_blank" rel="noopener">River Exchange ([::1]:8083)</a>
+  </div>
+
+  <!-- Official Open Agentic Web browser runtime mount -->
+  <div class="container">
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-head-row">
+        <div>
+          <p class="stamp-kicker">Open Agentic Web · Browser-Executed Multi-Agent Network</p>
+          <h2 id="assistant-heading">Ask the Campus Book-Bank Agents</h2>
+        </div>
+        <span class="tag">Network: /town_shelf · MVP Profile 0.3</span>
+      </div>
+      <p class="assistant-lead">Ask in plain language (for example, <em>"What if I bring Networks instead?"</em> or <em>"I found the second edition of Operating Systems. Does that change your answer?"</em>). The Town Shelf agent delegates local edition checks, requests your consent before contacting Hill Book Bank or River Exchange, and computes verified handoffs in your browser.</p>
+      <p class="assistant-note">Your messages and verified catalog data go only to the AI provider you select in settings below. Peer sites never receive your API key or private chat history. You review and confirm any saved draft proposal before it is written.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the planner directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>One More Copy</strong> · Inspired by student second-hand textbook communities in Nagaland · Fictional demo records only · Apache-2.0</p>
+      <p class="footer-note">Proposed handoffs require in-person participant confirmation. Owning a book is never required to request one.</p>
+    </div>
+  </footer>
+</body>
+</html>

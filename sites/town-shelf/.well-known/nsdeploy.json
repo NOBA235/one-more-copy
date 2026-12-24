@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "town_shelf",
+      "front_man": "town_planner_assistant",
+      "aliases": [
+        "town_shelf",
+        "town_planner_assistant"
+      ],
+      "url": "town_shelf"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

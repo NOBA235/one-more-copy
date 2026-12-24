@@ -1,0 +1,85 @@
+{
+  "brand": "One More Copy · Town Shelf",
+  "networks": [
+    {
+      "name": "town_shelf",
+      "front_man": "town_planner_assistant",
+      "hocon": "./town_shelf.network.json",
+      "description": "Compare which single donated textbook edition could help the most students across Town Shelf, Hill Book Bank, and River Exchange.",
+      "tags": [
+        "agentified-website",
+        "campus-book-bank",
+        "one-more-copy"
+      ],
+      "sample_queries": [
+        "I can sponsor one textbook. Which title could help the most students?",
+        "Why not C++ Foundations if more people want it?",
+        "What if I bring Computer Networks 4th edition instead?",
+        "I found the second edition of Operating Systems. Does that change your answer?",
+        "Save a draft proposal for OS3 under donor label Alumni-A.",
+        "Can you collect payment, reserve copies, or message students directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the approved partner campus book banks in allowed_peers after explicit donor consent, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "town_shelf",
+    "front_man": "town_planner_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#153C34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "town_shelf",
+        "front_man": "town_planner_assistant",
+        "aliases": [
+          "town_shelf",
+          "town_planner_assistant"
+        ],
+        "url": "town_shelf"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_board_state",
+      "validate_catalog_edition",
+      "compare_options",
+      "save_draft_plan"
+    ]
+  }
+}
